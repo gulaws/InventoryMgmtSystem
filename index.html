@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inventory Login</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#121212;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login{
+    width:350px;
+    background:#1f1f1f;
+    padding:30px;
+    border-radius:10px;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    background:#2f2f2f;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#f5c400;
+    border:none;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e0b200;
+}
+
+#error{
+    color:red;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login">
+
+<h2>Inventory Login</h2>
+
+<input id="username" placeholder="Username">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+
+let pass=document.getElementById("password").value;
+
+if(user=="admin" && pass=="admin123"){
+
+window.location="main.html";
+
+}
+else{
+
+document.getElementById("error").innerHTML="Invalid Username or Password";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

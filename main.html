@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management</title>
+
+<style>
+
+:root{
+    --bg:#f6f5ef;
+    --card:#ffffff;
+    --primary:#f5c400;
+    --text:#222;
+    --border:#ddd;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px;
+}
+
+.card h3{
+    font-size:15px;
+    color:#666;
+}
+
+.card h2{
+    margin-top:10px;
+}
+
+.main{
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:20px;
+}
+
+.form-box,
+.table-box{
+    background:white;
+    border-radius:10px;
+    border:1px solid var(--border);
+    padding:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:var(--primary);
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.search{
+    width:250px;
+    float:right;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+.action button{
+    width:auto;
+    padding:6px 10px;
+    margin-right:5px;
+}
+
+.edit{
+    background:#2196F3;
+    color:white;
+}
+
+.delete{
+    background:#f44336;
+    color:white;
+}
+
+.qtyBtn{
+    width:28px;
+    height:28px;
+    padding:0;
+    background:#ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inventory Management</h1>
+
+<div class="summary">
+
+<div class="card">
+<h3>Product Lines</h3>
+<h2 id="products">0</h2>
+</div>
+
+<div class="card">
+<h3>Total Units</h3>
+<h2 id="units">0</h2>
+</div>
+
+<div class="card">
+<h3>Inventory Value</h3>
+<h2>SAR <span id="value">0</span></h2>
+</div>
+
+</div>
+
+
+<div class="main">
+
+<div class="form-box">
+
+<h2>Add Product</h2>
+
+<input id="name" placeholder="Product Name">
+
+<input id="category" placeholder="Category">
+
+<input id="qty" type="number" placeholder="Quantity">
+
+<input id="price" type="number" placeholder="Unit Price">
+
+<button onclick="addProduct()">Add Product</button>
+
+</div>
+
+
+
+<div class="table-box">
+
+<input class="search" id="search" placeholder="Search..." onkeyup="searchProduct()">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+<th>Category</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
